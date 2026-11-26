@@ -1,0 +1,236 @@
+
+int opc = 0;
+
+while (opc != 6)
+{
+Console.WriteLine("===== CAJERO AUTOMATICO =====");
+Console.WriteLine("1. Convertir numero de cuenta a binario");
+Console.WriteLine("2. Depositar billetes");
+Console.WriteLine("3. Validar NIP");
+Console.WriteLine("4. Analizar numero de cuenta");
+Console.WriteLine("5. Decodificar mensaje ASCII");
+Console.WriteLine("6. Salir");
+Console.Write("Elige una opción: ");
+
+opc = int.Parse(Console.ReadLine());
+
+if (opc == 1)
+{
+    // Opcion 1: Convertir a binario
+    int num = 0;
+    Console.Write("Ingresa el numero de cuenta: ");
+    num = int.Parse(Console.ReadLine());
+
+    while (num <= 0)
+    {
+        Console.WriteLine("Numero invalido, intenta de nuevo");
+        Console.Write("Ingresa el numero de cuenta: ");
+        num = int.Parse(Console.ReadLine());
+    }
+
+    int aux = num;
+    string bin = "";
+
+    while (aux > 0)
+    {
+        int residuo = aux % 2;
+        bin = residuo + bin;
+        aux = aux / 2;
+    }
+
+    Console.WriteLine(num + " -> " + bin);
+}
+else if (opc == 2)
+{
+    // Opcion 2: Depositar billetes
+    int billete = -1;
+    int cantBilletes = 0;
+    int total = 0;
+
+    while (billete != 0)
+    {
+        Console.Write("Ingresa la denominacion del billete (0 para salir): ");
+        billete = int.Parse(Console.ReadLine());
+
+        if (billete != 0)
+        {
+            if (billete == 20 || billete == 50 || billete == 100 || billete == 200 || billete == 500 || billete == 1000)
+            {
+                cantBilletes = cantBilletes + 1;
+                total = total + billete;
+            }
+            else
+            {
+                Console.WriteLine("Billete no valido, se rechaza");
+            }
+        }
+    }
+
+    Console.WriteLine("Billetes aceptados: " + cantBilletes);
+    Console.WriteLine("Total depositado: $" + total);
+}
+else if (opc == 3)
+{
+    // Opcion 3: Validar NIP
+    int nipCorrecto = 1234;
+    int intentos = 0;
+    bool entro = false;
+
+    while (intentos < 3 && entro == false)
+    {
+        intentos = intentos + 1;
+        Console.Write("Ingresa el NIP: ");
+        string entrada = Console.ReadLine();
+        int nipUsuario = 0;
+
+        // Validar si es numero de forma basica
+        if (int.TryParse(entrada, out nipUsuario))
+        {
+            if (nipUsuario == nipCorrecto)
+            {
+                Console.WriteLine("Acceso concedido en el intento " + intentos);
+                entro = true;
+            }
+            else
+            {
+                int quedan = 3 - intentos;
+                if (quedan > 0)
+                {
+                    Console.WriteLine("NIP incorrecto, te quedan " + quedan + " intentos");
+                }
+                else
+                {
+                    Console.WriteLine("Tarjeta bloqueada");
+                }
+            }
+        }
+        else
+        {
+            Console.WriteLine("Dato invalido");
+            if (intentos == 3)
+            {
+                Console.WriteLine("Tarjeta bloqueada");
+            }
+        }
+    }
+}
+else if (opc == 4)
+{
+    // Opcion 4: Analizar numero de cuenta
+    int cuenta = 0;
+    Console.Write("Ingresa un numero de cuenta positivo: ");
+    cuenta = int.Parse(Console.ReadLine());
+
+    while (cuenta <= 0)
+    {
+        Console.WriteLine("Numero invalido, intenta de nuevo");
+        Console.Write("Ingresa un numero de cuenta positivo: ");
+        cuenta = int.Parse(Console.ReadLine());
+    }
+
+    int original = cuenta;
+    int digitos = 0;
+    int suma = 0;
+    int invertido = 0;
+
+    while (cuenta > 0)
+    {
+        int d = cuenta % 10;
+        digitos = digitos + 1;
+        suma = suma + d;
+        invertido = (invertido * 10) + d;
+        cuenta = cuenta / 10;
+    }
+
+    string parOImpar = "";
+    if (suma % 2 == 0)
+    {
+        parOImpar = "par";
+    }
+    else
+    {
+        parOImpar = "impar";
+    }
+
+    string esCapicua = "";
+    if (original == invertido)
+    {
+        esCapicua = "es capicua";
+    }
+    else
+    {
+        esCapicua = "no es capicua";
+    }
+
+    Console.WriteLine(original + " -> " + digitos + " digitos, suma = " + suma + " (" + parOImpar + "), invertido = " + invertido + ", " + esCapicua);
+}
+else if (opc == 5)
+{
+    // Opcion 5: Decodificar ASCII
+    int cod = -1;
+    string palabra = "";
+    int aceptados = 0;
+    double sumaCodigos = 0;
+
+    while (cod != 0)
+    {
+        Console.Write("Ingresa codigo ASCII (0 para terminar): ");
+        cod = int.Parse(Console.ReadLine());
+
+        if (cod != 0)
+        {
+            if (cod >= 32 && cod <= 126)
+            {
+                char letra = (char)cod;
+                string tipo = "";
+
+                if (cod >= 65 && cod <= 90)
+                {
+                    tipo = "Mayuscula";
+                }
+                else if (cod >= 97 && cod <= 122)
+                {
+                    tipo = "Minuscula";
+                }
+                else if (cod >= 48 && cod <= 57)
+                {
+                    tipo = "Digito";
+                }
+                else
+                {
+                    tipo = "Simbolo";
+                }
+
+                Console.WriteLine(letra + " -> " + tipo);
+                palabra = palabra + letra;
+                aceptados = aceptados + 1;
+                sumaCodigos = sumaCodigos + cod;
+            }
+            else
+            {
+                Console.WriteLine("Codigo no válido, se rechaza");
+            }
+        }
+    }
+
+    double prom = 0;
+    if (aceptados > 0)
+    {
+        prom = sumaCodigos / aceptados;
+    }
+
+    Console.WriteLine("Mensaje decodificado: " + palabra);
+    Console.WriteLine("Caracteres aceptados: " + aceptados);
+    Console.WriteLine("Promedio de codigos: " + prom.ToString("0.00"));
+}
+else if (opc == 6)
+{
+    Console.WriteLine("Gracias por usar el cajero automatico");
+}
+else
+{
+    Console.WriteLine("Opcion invalida.");
+}
+
+Console.WriteLine();
+}
